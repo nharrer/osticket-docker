@@ -219,6 +219,16 @@ For example: `https://help.example.com/osticket`. Defaults to `http://localhost:
 This has no effect if the database has already been installed. In this case, you should change the
 Helpdesk URL in *System Settings and Preferences* in the admin control panel.
 
+`REAL_IP_FROM`
+
+Trusted reverse proxies, as IP addresses or CIDR ranges separated by commas or spaces (for example
+`192.168.32.0/20`). For requests coming from one of them, nginx takes the client IP from the
+`X-Forwarded-For` header, so PHP's `REMOTE_ADDR`, the nginx access log and osTicket (including
+*Bind Agent Session to IP*) see the real client address instead of the proxy's. Only list proxies
+that set or overwrite `X-Forwarded-For` themselves, otherwise clients can forge their IP. The
+container refuses to start if an entry is not a valid address or range. If not specified, the
+header is ignored and the behaviour is unchanged.
+
 ## Database Installation Only
 
 The remaining environmental variables can be used as a convenience to provide defaults during the
